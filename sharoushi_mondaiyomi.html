@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>社労士試験｜択一式 問題文の読み方・解き方ガイド</title>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink:#FFB7C5;--peach:#FFCFB3;--yellow:#FFF0A8;--mint:#B8F0D8;
+    --sky:#B3DEFF;--lavender:#D4BBFF;--white:#FFFDF9;
+    --text:#3D3636;--subtext:#7A6F6F;--border:#EDE0D4;--shadow:rgba(200,170,160,0.18);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'M PLUS Rounded 1c',sans-serif;background:#FFF7F2;color:var(--text);min-height:100vh;}
+  header{background:var(--white);border-bottom:2px solid var(--border);padding:14px 24px 0;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px var(--shadow);}
+  .header-top{display:flex;align-items:center;gap:8px;margin-bottom:10px;}
+  header h1{font-size:1.15rem;font-weight:800;}
+  header .sub{font-size:0.75rem;color:var(--subtext);margin-top:1px;}
+  /* ページナビ */
+  .page-nav{display:flex;gap:0;border-top:1.5px solid var(--border);}
+  .page-nav-btn{flex:1;border:none;background:none;font-family:inherit;font-size:0.82rem;font-weight:700;color:var(--subtext);padding:10px 4px;cursor:pointer;border-bottom:3px solid transparent;transition:all 0.2s;}
+  .page-nav-btn.active{color:#7730CC;border-bottom-color:#7730CC;}
+  .page-nav-btn:hover{background:#FAF5FF;}
+  /* ページ */
+  .page{display:none;}.page.active{display:block;}
+  /* AIページ追加スタイル */
+  .ai-catch{text-align:center;background:linear-gradient(135deg,#F5E6FF,#FFE8F0);border:2px solid var(--lavender);border-radius:20px;padding:28px 22px;margin-bottom:20px;}
+  .ai-catch-icon{font-size:2.5rem;margin-bottom:10px;}
+  .ai-catch h2{font-size:1.15rem;font-weight:800;line-height:1.6;margin-bottom:8px;}
+  .ai-catch p{font-size:0.84rem;color:var(--subtext);line-height:1.85;}
+  .demo-question{background:#FFF8F0;border:2px solid var(--peach);border-radius:14px;padding:14px 16px;margin:12px 0;}
+  .demo-q-label{font-size:0.7rem;font-weight:700;color:#CC6600;margin-bottom:6px;}
+  .demo-q-text{font-size:0.86rem;line-height:1.85;}
+  .demo-highlight{background:#FFE680;border-radius:3px;padding:0 2px;font-weight:700;}
+  .demo-answer{background:#F2FAFF;border:2px solid var(--sky);border-radius:14px;padding:16px;margin:12px 0;display:flex;flex-direction:column;gap:12px;}
+  .demo-a-label{font-size:0.7rem;font-weight:700;color:#1A5090;margin-bottom:4px;}
+  .demo-item{display:flex;gap:10px;align-items:flex-start;}
+  .demo-item-num{flex-shrink:0;width:26px;height:26px;border-radius:50%;background:#D6EEFF;color:#1A5090;font-size:0.8rem;font-weight:800;display:flex;align-items:center;justify-content:center;}
+  .demo-item-body{flex:1;}
+  .demo-item-title{font-size:0.75rem;font-weight:700;color:#1A5090;margin-bottom:3px;}
+  .demo-item-text{font-size:0.84rem;line-height:1.85;}
+  .demo-wrong{color:#CC2200;font-weight:800;}
+  .demo-right{color:#1A8040;font-weight:800;}
+  .howto-steps{display:flex;flex-direction:column;gap:14px;margin:10px 0;}
+  .howto-step{display:flex;gap:14px;align-items:flex-start;}
+  .howto-body{flex:1;}
+  .howto-title{font-size:0.92rem;font-weight:800;margin-bottom:4px;}
+  .howto-text{font-size:0.84rem;color:var(--subtext);line-height:1.8;}
+  .ai-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
+  .ai-link-btn{border-radius:50px;padding:7px 18px;font-family:inherit;font-size:0.82rem;font-weight:700;text-decoration:none;transition:all 0.2s;}
+  .gpts-example{font-size:0.8rem;color:var(--subtext);background:#F5F5F5;border-radius:6px;padding:3px 8px;display:inline-block;margin-top:4px;}
+  .gpts-copy-box{background:#F4F0FF;border:1.5px solid var(--lavender);border-radius:10px;padding:10px 12px;font-size:0.83rem;line-height:1.8;margin:8px 0 6px;white-space:pre-wrap;}
+  .gpts-delete-box{background:#FFF0F0;border:1.5px solid #FFB7B7;border-radius:10px;padding:10px 12px;font-size:0.82rem;line-height:1.8;margin:8px 0;color:#AA3333;}
+  .step-card{background:var(--white);border:2px solid var(--border);border-radius:20px;padding:20px 22px;margin-bottom:16px;}
+  .step-head{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+  /* 番号バッジ共通（.step-num / .howto-num） */
+  .step-num,.howto-num{flex-shrink:0;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.88rem;font-weight:800;}
+  .step-head h2{font-size:1rem;font-weight:800;}
+  .step-head p{font-size:0.78rem;color:var(--subtext);margin-top:2px;}
+  /* プロンプトボックス */
+  .prompt-box{background:#F4F0FF;border:2px solid var(--lavender);border-radius:14px;padding:16px 18px;margin:10px 0;position:relative;}
+  .prompt-text{font-size:0.84rem;line-height:1.9;color:var(--text);white-space:pre-wrap;word-break:break-word;}
+  .prompt-text mark{background:#FFE680;border-radius:3px;padding:0 2px;}
+  /* コピーボタン共通 */
+  .copy-btn,.gpts-copy-btn{border:none;border-radius:50px;background:#7730CC;color:#fff;font-family:inherit;font-weight:700;cursor:pointer;transition:all 0.2s;}
+  .copy-btn:hover,.gpts-copy-btn:hover{background:#5520AA;}
+  .copy-btn.copied,.gpts-copy-btn.copied{background:#2A8050;}
+  /* 各固有スタイル */
+  .copy-btn{display:block;width:100%;margin-top:12px;font-size:0.84rem;padding:10px;}
+  .gpts-copy-btn{font-size:0.78rem;padding:6px 16px;}
+  /* AI選択肢 */
+  .ai-options{display:flex;flex-direction:column;gap:10px;margin:10px 0;}
+  .ai-option{background:var(--white);border:2px solid var(--border);border-radius:14px;padding:14px 16px;display:flex;align-items:flex-start;gap:12px;}
+  .ai-option-icon{font-size:1.5rem;flex-shrink:0;}
+  .ai-option-body h3{font-size:0.9rem;font-weight:800;margin-bottom:4px;}
+  .ai-option-body p{font-size:0.81rem;color:var(--subtext);line-height:1.7;}
+  .ai-option-body a{color:#1A60AA;font-weight:700;text-decoration:none;}
+  .ai-option-body a:hover{text-decoration:underline;}
+  /* 注意 */
+  .note-box{background:#FFF8F0;border:1.5px solid var(--peach);border-radius:12px;padding:12px 14px;font-size:0.82rem;line-height:1.8;color:var(--subtext);}
+  .note-box strong{color:var(--text);}
+  .container{max-width:880px;margin:0 auto;padding:24px 16px 80px;}
+  .intro{background:var(--white);border:2px solid var(--border);border-radius:20px;padding:18px 22px;margin-bottom:24px;font-size:0.88rem;line-height:1.95;color:var(--subtext);}
+  .intro strong{color:var(--text);font-weight:700;}
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px;}
+  .tab-btn{border:none;border-radius:50px;padding:7px 16px;font-family:inherit;font-size:0.81rem;font-weight:700;cursor:pointer;transition:all 0.2s;opacity:0.5;}
+  .tab-btn.active{opacity:1;transform:scale(1.06);}
+  .tab-btn:hover{opacity:0.85;}
+  .patterns-grid{display:flex;flex-direction:column;gap:14px;}
+  .pattern-card{background:var(--white);border-radius:20px;border:2px solid var(--border);overflow:hidden;transition:box-shadow 0.2s;}
+  .pattern-card:hover{box-shadow:0 6px 20px var(--shadow);}
+  .card-header{display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer;user-select:none;}
+  .card-badge{flex-shrink:0;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.1rem;}
+  .card-title{flex:1;}
+  .card-title h3{font-size:0.93rem;font-weight:800;line-height:1.4;}
+  .card-title p{font-size:0.76rem;color:var(--subtext);margin-top:2px;}
+  .card-danger{flex-shrink:0;font-size:0.7rem;font-weight:700;padding:3px 10px;border-radius:50px;background:#FFE4E4;color:#D44;}
+  .card-danger.mid{background:#FFF3CC;color:#AA7700;}
+  .card-danger.low{background:#E8F8EE;color:#2A8050;}
+  .card-chevron{flex-shrink:0;font-size:0.85rem;color:var(--subtext);transition:transform 0.25s;}
+  .card-header.open .card-chevron{transform:rotate(180deg);}
+  .card-body{display:none;padding:0 20px 22px;border-top:1.5px dashed var(--border);font-size:0.87rem;line-height:1.9;}
+  .card-body.open{display:block;}
+  .section-label{font-size:0.7rem;font-weight:700;letter-spacing:0.08em;color:var(--subtext);margin:14px 0 6px;text-transform:uppercase;}
+  .keywords{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;}
+  .kw{display:inline-block;background:var(--yellow);border-radius:6px;padding:3px 10px;font-size:0.84rem;font-weight:700;color:#6B5500;}
+  .kw.red{background:#FFD6D6;color:#A82020;}
+  .kw.mint{background:var(--mint);color:#1A6B45;}
+  .kw.sky{background:var(--sky);color:#1A4A80;}
+  .kw.lavender{background:var(--lavender);color:#4A2090;}
+  .explain{background:#F9F5F1;border-left:4px solid var(--peach);border-radius:0 10px 10px 0;padding:10px 14px;margin:8px 0;font-size:0.85rem;}
+  .example-box{background:#F2FAFF;border:1.5px solid var(--sky);border-radius:12px;padding:12px 14px;margin:8px 0;}
+  .example-box+.example-box{margin-top:10px;}
+  .ex-label{font-size:0.7rem;font-weight:700;color:#3377AA;margin-bottom:6px;}
+  .ex-text{font-size:0.84rem;line-height:1.9;}
+  .ex-text mark{background:#FFE680;border-radius:3px;padding:0 2px;}
+  .ex-text .wrong{color:#CC2200;font-weight:700;}
+  .ex-text .right{color:#1A8040;font-weight:700;}
+  .ex-text .note{color:#7A6F6F;font-size:0.8rem;}
+  .why-box{background:#FFF8E0;border:1.5px solid #F0D060;border-radius:12px;padding:10px 14px;margin:8px 0;font-size:0.83rem;}
+  .why-box .why-label{font-size:0.7rem;font-weight:700;color:#886600;margin-bottom:4px;}
+  .tip-box{background:#FFF8F0;border:1.5px solid var(--peach);border-radius:12px;padding:10px 14px;margin:8px 0;font-size:0.83rem;}
+  .tip-box .tip-label{font-size:0.7rem;font-weight:700;color:#CC6600;margin-bottom:4px;}
+  footer{text-align:center;padding:20px;font-size:0.74rem;color:var(--subtext);}
+</style>
+</head>
+<body>
+<header>
+  <div class="header-top">
+    <span style="font-size:1.3rem;">📖</span>
+    <div>
+      <h1>社労士試験｜択一式 問題文の読み方・解き方ガイド</h1>
+      <div class="sub">「この問題、何を聞いてるの？」を解決する引っかけパターン集</div>
+    </div>
+  </div>
+  <nav class="page-nav">
+    <button class="page-nav-btn active" onclick="showPage('ai',this)">🤖 AIに解説してもらう</button>
+    <button class="page-nav-btn" onclick="showPage('patterns',this)">📚 引っかけパターン集</button>
+    <button class="page-nav-btn" onclick="showPage('gpts',this)">🛠️ 自分専用AIを作る</button>
+  </nav>
+</header>
+
+<!-- ページ①：パターン集 -->
+<div id="page-patterns" class="page">
+<div class="container">
+  <div class="intro">
+    テキストの知識はあるのに点数が上がらない…それは<strong>「問題文が何を聞いているか」を正確に読めていない</strong>ことが原因かもしれません。<br>
+    社労士試験の択一式には、決まった<strong>引っかけパターン</strong>があります。パターンを知れば、問題文を読んだ瞬間に「あ、ここが罠だ」と気づけるようになります。<br>
+    各パターンをクリックすると解説と具体的な例文が開きます。
+  </div>
+  <div class="tabs" id="tabs">
+    <button class="tab-btn active" data-filter="all"    style="background:#F5E6FF;color:#6633AA;">すべて</button>
+    <button class="tab-btn" data-filter="word"   style="background:#FFE0E8;color:#AA3355;">言葉の罠</button>
+    <button class="tab-btn" data-filter="num"    style="background:#FFF0C0;color:#996600;">数字・期間</button>
+    <button class="tab-btn" data-filter="struct" style="background:#D8F5E8;color:#1A7040;">文章の構造</button>
+    <button class="tab-btn" data-filter="logic"  style="background:#D6EEFF;color:#1A5090;">論理・主語</button>
+    <button class="tab-btn" data-filter="special"style="background:#EEE0FF;color:#5533AA;">例外・特例</button>
+  </div>
+  <div class="patterns-grid" id="patternsGrid">
+
+    <!-- ① 断定表現 -->
+    <div class="pattern-card" data-cats="word">
+      <div class="card-header" onclick="toggle(this)">
+        <div class="card-badge" style="background:#FFE0E8;">🚨</div>
+        <div class="card-title"><h3>①「必ず・常に・絶対」断定表現の罠</h3><p>言葉の罠 ／ 超頻出・最重要</p></div>
+        <span class="card-danger">超危険</span><span class="card-chevron">▼</span>
+      </div>
+      <div class="card-body">
+        <div class="section-label">⚠️ 見たら即チェックのキーワード</div>
+        <div class="keywords">
+          <span class="kw red">必ず</span><span class="kw red">常に</span><span class="kw red">絶対に</span>
+          <span class="kw red">いかなる場合も</span><span class="kw red">例外なく</span>
+          <span class="kw red">いかなる者であっても</span><span class="kw red">一律に</span><span class="kw red">すべての〜</span>
+        </div>
+        <div class="explain">法律には<strong>必ず「例外」があります。</strong>「必ず」「常に」という表現は、出題者が「例外を知っているかどうか」を試すために使います。断定表現を見たら「本当に例外はゼロ？」と立ち止まる習慣をつけましょう。</div>
+        <div class="example-box">
+          <div class="ex-label">📝 例文① ── 休日の断定</div>
+          <div class="ex-text">「使用者は、<mark>いかなる場合においても</mark>、毎週少なくとも1回の休日を与えなければならない。」<br>→ <span class="wrong">×</span><br><span class="note">理由：4週4日の変形休日制を採用すれば、毎週1回でなくてよい。「いかなる場合」は言いすぎ。</span></div>
+        </div>
+        <div class="example-box">
+          <div class="ex-label">📝 例文② ── 妊産婦の断定</div>
+          <div class="ex-text">「妊産婦が請求した場合、<mark>いかなる者であっても</mark>時間外・休日労働をさせてはならない。」<br>→ <span class="wrong">×</span><br><span class="note">理由：管理監督者である妊産婦には時間外・休日労働の規制は適用されない（深夜業は適用）。</span></div>
+        </div>
+        <div class="example-box">
+          <div class="ex-label">📝 例文③ ── 健康保険の断定</div>
+          <div class="ex-text">「健康保険の被保険者は、<mark>常に</mark>標準報酬月額の決定・改定が行われた月の翌月から新保険料が適用される。」<br>→ <span class="wrong">×</span><br><span class="note">理由：資格取得時・定時決定・随時改定でそれぞれ適用月が異なるケースがある。「常に翌月」とは断言できない。</span></div>
+        </div>
+        <div class="why-box"><div class="why-label">🤔 なぜ引っかかるの？</div>「〜しなければならない」という正しい知識の文章と似ているため読み流しやすい。断定表現は「例外があるかどうか」の知識を問うシグナル。</div>
+        <div class="tip-box"><div class="tip-label">💡 読み方のポイント</div>断定表現を見つけたら下線を引く。「例外があるはず」と思いながら自分の知識と照合する。</div>
+      </div>
+    </div>
+
+    <!-- ② 境界線 -->
+    <div class="pattern-card" data-cats="num">
+      <div class="card-header" onclick="toggle(this)">
+        <div class="card-badge" style="background:#FFF0C0;">🔢</div>
+        <div class="card-title"><h3>②「以上・以下・超える・未満」境界線の罠</h3><p>数字・期間 ／ 超頻出</p></div>
+        <span class="card-danger">超危険</span><span class="card-chevron">▼</span>
+      </div>
+      <div class="card-body">
+        <div class="section-label">⚠️ 意味の違いを確認</div>
+        <div class="keywords">
+          <span class="kw mint">以上（その数字を含む ✔）</span><span class="kw mint">以下（その数字を含む ✔）</span>
+          <span class="kw red">超える（その数字を含まない ✗）</span><span class="kw red">未満（その数字を含まない ✗）</span>
+        </div>
+        <div class="explain">「以上・以下」はその数字を<strong>含みます</strong>。「超える・未満」は<strong>含みません</strong>。たった1文字の違いで正誤がひっくり返る、最頻出パターンです。</div>
+        <div class="example-box">
+          <div class="ex-label">📝 例文① ── 就業規則の作成義務</div>
+          <div class="ex-text">「常時<mark>10人以上</mark>の労働者を使用する使用者は、就業規則を作成し届け出なければならない。」→ <span class="right">○</span>　<span class="note">（10人を含む。9人以下なら不要）</span><br><br>引っかけ版：「常時<mark>10人を超える</mark>労働者を使用する…」→ <span class="wrong">×</span>　<span class="note">（「超える」だと11人からになってしまう）</span></div>
+        </div>
+        <div class="example-box">
+          <div class="ex-label">📝 例文② ── 時間外割増率</div>
+          <div class="ex-text">「1か月の時間外労働が<mark>60時間を超えた</mark>部分については割増率50%以上となる。」→ <span class="right">○</span>　<span class="note">（61時間目から。60時間ちょうどは含まない）</span><br><br>引っかけ版：「1か月の時間外労働が<mark>60時間以上</mark>の部分については…」→ <span class="wrong">×</span>　<span class="note">（「以上」だと60時間目から50%になってしまう）</span></div>
+        </div>
+        <div class="example-box">
+          <div class="ex-label">📝 例文③ ── 雇用保険の年齢</div>
+          <div class="ex-text">「<mark>65歳以上</mark>の労働者は高年齢被保険者となる。」→ <span class="right">○</span>　<span class="note">（65歳ちょうどを含む）</span><br><br>引っかけ版：「<mark>65歳を超える</mark>労働者は高年齢被保険者となる。」→ <span class="wrong">×</span>　<span class="note">（65歳ちょうどの人が漏れてしまう）</span></div>
+        </div>
+        <div class="tip-box"><div class="tip-label">💡 読み方のポイント</div>数字が出てきたら必ず「以上／超える／以下／未満」のどれかを確認。数字に丸、境界ワードに三角を書いてもよい。</div>
+      </div>
+    </div>
+
+    <!-- ③ 数字すり替え -->
+    <div class="pattern-card" data-cats="num">
+      <div class="card-header" onclick="toggle(this)">
+        <div class="card-badge" style="background:#FFF0C0;">📅</div>
+        <div class="card-title"><h3>③数字・日数・期間のすり替え</h3><p>数字・期間 ／ 超頻出</p></div>
+        <span class="card-danger">超危険</span><span class="card-chevron">▼</span>
+      </div>
+      <div class="card-body">
+        <div class="section-label">⚠️ よく狙われる数字の種類</div>
+        <div class="keywords">
+          <span class="kw red">日数（2日→3日など）</span><span class="kw red">週・月・年の数字</span>
+          <span class="kw red">時間数</span><span class="kw red">年齢</span><span class="kw red">金額・割合（%）</span>
+        </div>
+        <div class="explain">正しい数字をひとつだけ変えて「誤り」にする超典型パターン。知識は正しいのに数字だけ違う、というのが最もやっかいです。自信を持って読んでいるほど見落としやすい。</div>
+        <div class="example-box">
+          <div class="ex-label">📝 例文① ── 解雇予告</div>
+          <div class="ex-text">正しい文：「少なくとも<mark>30日前</mark>に予告しなければならない。」→ <span class="right">○</span><br>引っかけ文：「少なくとも<mark>14日前</mark>に予告しなければならない。」→ <span class="wrong">×</span>　<span class="note">（14日は民法の退職申し入れ期間。混同を狙っている）</span></div>
+        </div>
+        <div class="example-box">
+          <div class="ex-label">📝 例文② ── 産前産後休業</div>
+          <div class="ex-text">正しい文：「産前休業は出産予定日の<mark>6週間前</mark>から、産後休業は<mark>8週間</mark>。」→ <span class="right">○</span><br>引っかけ文：「産前休業は<mark>8週間前</mark>から、産後休業は<mark>6週間</mark>。」→ <span class="wrong">×</span>　<span class="note">（産前6・産後8。逆にするのが典型的引っかけ）</span></div>
+        </div>
+        <div class="example-box">
+          <div class="ex-label">📝 例文③ ── 有給休暇の出勤率</div>
+          <div class="ex-text">正しい文：「6か月継続勤務し全労働日の<mark>8割以上</mark>出勤した場合、10日の年次有給休暇を付与しなければならない。」→ <span class="right">○</span><br>引っかけ文：「全労働日の<mark>7割以上</mark>出勤した…」→ <span class="wrong">×</span>　<span class="note">（8割以上が正しい）</span></div>
+        </div>
+        <div class="example-box">
+          <div class="ex-label">📝 例文④ ── 育児休業</div>
+          <div class="ex-text">正しい文：「育児休業は原則として子が<mark>1歳</mark>に達するまで取得できる。」→ <span class="right">○</span><br>引っかけ文：「子が<mark>2歳</mark>に達するまで取得できる。」→ <span class="wrong">×</span>　<span class="note">（2歳は特別事情がある場合の延長後の上限）</span></div>
+        </div>
+        <div class="tip-box"><div class="tip-label">💡 読み方のポイント</div>数字はすべて丸で囲む。産前6・産後8など「セットで覚える数字」は特に混同に注意。</div>
+      </div>
+    </div>
+
+    <!-- ④ 主語 -->
+    <div class="pattern-card" data-cats="logic">
+      <div class="card-header" onclick="toggle(this)">
+        <div class="card-badge" style="background:#D6EEFF;">👤</div>
+        <div class="card-title"><h3>④主語・対象者のすり替え</h3><p>論理・主語 ／ 超頻出</p></div>
+        <span class="card-danger">超危険</span><span class="card-chevron">▼</span>
+      </div>
+      <div class="card-body">
+        <div class="section-label">⚠️ よく入れ替えられる主語</div>
+        <div class="keywords">
+          <span class="kw sky">労働者 ↔ 使用者</span><span class="kw sky">事業主 ↔ 労働者</span>
+          <span class="kw sky">国 ↔ 都道府県</span><span class="kw sky">厚生労働大臣 ↔ 都道府県知事</span>
+          <span class="kw sky">被保険者 ↔ 受給資格者 ↔ 受給権者</span><span class="kw sky">保険者 ↔ 申請者</span>
+        </div>
+        <div class="explain">問題文の「誰が」「誰に」「誰の」だけをすり替えて「誤り」にするパターン。内容を知っていても主語を見落とすと間違えます。<strong>問題文を読む前に、まず主語を丸で囲む</strong>習慣が大切です。</div>
+        <div class="example-box">
+          <div class="ex-label">📝 例文① ── 労働者名簿</div>
+          <div class="ex-text">正しい文：「<mark>使用者</mark>は、労働者名簿を各事業場ごとに調製しなければならない。」→ <span class="right">○</span><br>引っかけ文：「<mark>労働者</mark>は、労働者名簿を…調製しなければならない。」→ <span class="wrong">×</span>　<span class="note">（調製するのは使用者）</span></div>
+        </div>
+        <div class="example-box">
+          <div class="ex-label">📝 例文② ── 雇用保険の届出義務者</div>
+          <div class="ex-text">正しい文：「雇用保険の被保険者資格取得の届出は<mark>事業主</mark>が行わなければならない。」→ <span class="right">○</span><br>引っかけ文：「…<mark>労働者本人</mark>が行わなければならない。」→ <span class="wrong">×</span>　<span class="note">（届出義務者は事業主）</span></div>
+        </div>
+        <div class="example-box">
+          <div class="ex-label">📝 例文③ ── 健康保険の保険者</div>
+          <div class="ex-text">「協会けんぽの保険者は<mark>全国健康保険協会</mark>、健康保険組合の保険者は<mark>健康保険組合</mark>である。」→ <span class="right">○</span><br>引っかけ文：「協会けんぽの保険者は<mark>厚生労働大臣</mark>である。」→ <span class="wrong">×</span>　<span class="note">（旧・社会保険庁時代と混同を狙う）</span></div>
+        </div>
+        <div class="tip-box"><div class="tip-label">💡 読み方のポイント</div>最初の名詞（主語）を見つけたら丸で囲む。「誰が？」「誰に？」を確認してから内容を読む。</div>
+      </div>
+    </div>
+
+    <!-- ⑤ 述語逆転 -->
+    <div class="pattern-card" data-cats="struct">
+      <div class="card-header" onclick="toggle(this)">
+        <div class="card-badge" style="background:#D8F5E8;">🔄</div>
+        <div class="card-title"><h3>⑤述語・文末の肯定・否定逆転の罠</h3><p>文章の構造 ／ 超頻出</p></div>
+        <span class="card-danger">超危険</span><span class="card-chevron">▼</span>
+      </div>
+      <div class="card-body">
+        <div class="section-label">⚠️ 逆転パターン</div>
+        <div class="keywords">
+          <span class="kw red">〜できる ↔ 〜できない</span><span class="kw red">〜しなければならない ↔ 〜しなくてよい</span>
+          <span class="kw red">〜に当たる ↔ 〜に当たらない</span><span class="kw red">〜を要する ↔ 〜を要しない</span>
+          <span class="kw red">〜は適用される ↔ 〜は適用されない</span>
+        </div>
+        <div class="explain">問題文の前半は正しいのに、<strong>末尾だけ肯定・否定を逆にして「誤り」</strong>にするパターン。長い文章を読んでいると前半が合っているので「○」と思いがちです。<strong>必ず文末まで読んでから判断。</strong></div>
+        <div class="example-box">
+          <div class="ex-label">📝 例文① ── 解雇制限</div>
+          <div class="ex-text">正しい文：「業務上負傷し療養のため休業する期間及びその後30日間は<mark>解雇することができない</mark>。」→ <span class="right">○</span><br>引っかけ文：「…その後30日間は<mark>解雇することができる</mark>。」→ <span class="wrong">×</span></div>
+        </div>
+        <div class="example-box">
+          <div class="ex-label">📝 例文② ── 産後就業</div>
+          <div class="ex-text">「産後8週間を経過していない女性を就業させては<mark>ならない</mark>（産後6週経過後に本人が請求し医師が支障ないと認めた業務は可）。」→ <span class="right">○</span><br>引っかけ文：「本人の同意があれば就業させることが<mark>できる</mark>。」→ <span class="wrong">×</span>　<span class="note">（同意ではなく「請求」が必要。かつ6週経過後に限られる）</span></div>
+        </div>
+        <div class="example-box">
+          <div class="ex-label">📝 例文③ ── 労働協約の効力</div>
+          <div class="ex-text">「労働協約に違反する労働契約の部分は<mark>無効</mark>となり、無効部分は労働協約の基準による。」→ <span class="right">○</span><br>引っかけ文：「…労働協約に違反する部分は<mark>有効</mark>のままである。」→ <span class="wrong">×</span></div>
+        </div>
+        <div class="tip-box"><div class="tip-label">💡 読み方のポイント</div>文末を読む前に「この文、できる派？できない派？」と先に予測。「ない」「できない」「要しない」など否定の末尾を見落とさない。</div>
+      </div>
+    </div>
+
+    <!-- ⑥ 原則と例外 -->
+    <div class="pattern-card" data-cats="special">
+      <div class="card-header" onclick="toggle(this)">
+        <div class="card-badge" style="background:#EEE0FF;">⚖️</div>
+        <div class="card-title"><h3>⑥原則と例外のすり替え</h3><p>例外・特例 ／ 頻出</p></div>
+        <span class="card-danger mid">危険</span><span class="card-chevron">▼</span>
+      </div>
+      <div class="card-body">
+        <div class="section-label">⚠️ 要注意キーワード</div>
+        <div class="keywords">
+          <span class="kw lavender">原則として</span><span class="kw lavender">ただし</span>
+          <span class="kw lavender">特別の定めがある場合を除き</span>
+          <span class="kw lavender">〜に限り</span><span class="kw lavender">〜の場合はこの限りでない</span>
+        </div>
+        <div class="explain">「原則」を「例外」として書いたり、「特別の定めがある場合を除き」をこっそり省略して例外がないように見せる引っかけが多いです。</div>
+        <div class="example-box">
+          <div class="ex-label">📝 例文① ── 賃金支払の原則（労基）</div>
+          <div class="ex-text">
+            正しい文：「賃金は<mark>原則として</mark>通貨で直接労働者に全額を支払わなければならない。」→ <span class="right">○</span><br>
+            引っかけ文：「賃金は<mark>必ず</mark>通貨で直接労働者に全額を支払わなければならない。<mark>例外はない。</mark>」→ <span class="wrong">×</span><br>
+            <span class="note">→「原則として」が消えている！労使協定による口座振込・一部控除など例外がある。「原則として」という言葉の有無に注目。</span>
+          </div>
+        </div>
+        <div class="example-box">
+          <div class="ex-label">📝 例文② ── 労働時間の原則（労基）</div>
+          <div class="ex-text">
+            正しい文：「使用者は、<mark>原則として</mark>1日8時間・週40時間を超えて労働させてはならない。」→ <span class="right">○</span><br>
+            引っかけ文：「使用者は、いかなる場合も1日8時間・週40時間を超えて労働させてはならない。」→ <span class="wrong">×</span><br>
+            <span class="note">→「原則として」が「いかなる場合も」に変わっている！36協定や変形労働時間制による例外がある。</span>
+          </div>
+        </div>
+        <div class="example-box">
+          <div class="ex-label">📝 例文③ ── 解雇予告の原則（労基）</div>
+          <div class="ex-text">
+            正しい文：「使用者は、<mark>原則として</mark>少なくとも30日前に予告しなければ労働者を解雇できない。」→ <span class="right">○</span><br>
+            引っかけ文：「使用者は、<mark>いかなる理由があっても</mark>少なくとも30日前に予告しなければ労働者を解雇できない。」→ <span class="wrong">×</span><br>
+            <span class="note">→天災事変などやむを得ない事由・労働者側の帰責事由がある場合は予告不要の例外がある。「いかなる理由があっても」が罠のサイン。</span>
+          </div>
+        </div>
+        <div class="tip-box"><div class="tip-label">💡 読み方のポイント</div>「原則として」「ただし」「〜を除き」が出たら原則と例外の関係を整理する。</div>
+      </div>
+    </div>
+
+    <!-- ⑦ 接続詞 -->
+    <div class="pattern-card" data-cats="word logic">
+      <div class="card-header" onclick="toggle(this)">
+        <div class="card-badge" style="background:#FFE0E8;">🔗</div>
+        <div class="card-title"><h3>⑦「または・かつ・及び・若しくは」接続詞の罠</h3><p>言葉の罠・論理 ／ 頻出</p></div>
+        <span class="card-danger">超危険</span><span class="card-chevron">▼</span>
+      </div>
+      <div class="card-body">
+        <div class="section-label">⚠️ 意味の違い</div>
+        <div class="keywords">
+          <span class="kw red">または（OR：どちらかでOK）</span><span class="kw red">かつ（AND：両方必要）</span>
+          <span class="kw">及び（並列）</span><span class="kw">若しくは（またはの格下げ）</span>
+        </div>
+        <div class="explain">「または」と「かつ」は意味が全く違います。<br><strong>「または」→ AかBのどちらかを満たせばOK（OR条件）</strong><br><strong>「かつ」→ AもBも両方満たさないとNG（AND条件）</strong></div>
+        <div class="example-box">
+          <div class="ex-label">📝 例文① ── 行政機関への報告命令</div>
+          <div class="ex-text">正しい文：「行政官庁は事業主<mark>または</mark>労働者に報告をさせることができる。」→ <span class="right">○</span>　<span class="note">（どちらかに命令できる）</span><br>引っかけ文：「事業主<mark>かつ</mark>労働者に…」→ <span class="wrong">×</span>　<span class="note">（両方同時に命令が必要になってしまう）</span></div>
+        </div>
+        <div class="example-box">
+          <div class="ex-label">📝 例文② ── 特定受給資格者</div>
+          <div class="ex-text">正しい文：「特定受給資格者とは、倒産<mark>または</mark>解雇等により離職した者である。」→ <span class="right">○</span><br>引っかけ文：「倒産<mark>かつ</mark>解雇等により離職した者である。」→ <span class="wrong">×</span>　<span class="note">（倒産と解雇が同時に起こる必要はない）</span></div>
+        </div>
+        <div class="tip-box"><div class="tip-label">💡 読み方のポイント</div>接続詞に線を引く。「または」→ OR、「かつ」→ ANDと意識して読む。</div>
+      </div>
+    </div>
+
+    <!-- ⑧ 設問読み違い -->
+    <div class="pattern-card" data-cats="struct">
+      <div class="card-header" onclick="toggle(this)">
+        <div class="card-badge" style="background:#D8F5E8;">❓</div>
+        <div class="card-title"><h3>⑧「正しいもの」vs「誤っているもの」の設問読み違い</h3><p>文章の構造 ／ 本番での最多ミス</p></div>
+        <span class="card-danger">超危険</span><span class="card-chevron">▼</span>
+      </div>
+      <div class="card-body">
+        <div class="section-label">⚠️ 設問の種類</div>
+        <div class="keywords">
+          <span class="kw red">誤っているものはどれか（最多出題）</span><span class="kw mint">正しいものはどれか</span>
+          <span class="kw red">誤っているものはいくつか（個数問題）</span><span class="kw">正しい組み合わせはどれか</span>
+        </div>
+        <div class="explain">焦って読み始めると「正しいもの」「誤っているもの」を読み間違えます。これは本番でも起こる最多ミスのひとつです。設問文を読んだら必ず「○探し？×探し？」を確認してから選択肢へ進む。</div>
+        <div class="example-box">
+          <div class="ex-label">📝 個数問題の落とし穴</div>
+          <div class="ex-text">「次のA〜Eのうち、<mark>誤っているものの数</mark>として正しいものはどれか。」<br>→ <span class="wrong">全選択肢（A〜E）を最後まで読まないと解けない</span><br><span class="note">「A〜Cは正しい」と思っても答えを出してはいけない。D・Eも必ず確認する。</span></div>
+        </div>
+        <div class="example-box">
+          <div class="ex-label">📝 組合せ問題の効率的な解き方</div>
+          <div class="ex-text">「A〜Eのうち<mark>正しいものの組合せ</mark>はどれか。」（ア.AB　イ.AC　ウ.BD　エ.CE　オ.DE）<br>→ <span class="note">「Aが正しい」と確信できたらAを含む選択肢だけに絞れる。全部読まなくてよい場合がある。</span></div>
+        </div>
+        <div class="tip-box"><div class="tip-label">💡 読み方のポイント</div>設問文を読んだら「正しい→○」「誤り→×」と余白にメモしてから選択肢へ。個数問題は全選択肢を必ず最後まで読む。</div>
+      </div>
+    </div>
+
+    <!-- ⑨ 深読みの罠 -->
+    <div class="pattern-card" data-cats="logic">
+      <div class="card-header" onclick="toggle(this)">
+        <div class="card-badge" style="background:#D6EEFF;">🚫</div>
+        <div class="card-title"><h3>⑨「書いていないことを読まない」深読みの罠</h3><p>論理 ／ 中上級者ほどハマる</p></div>
+        <span class="card-danger mid">危険</span><span class="card-chevron">▼</span>
+      </div>
+      <div class="card-body">
+        <div class="explain">知識がついてくると「行間を読みすぎる」クセが出てきます。問題文に書かれていない条件（例外・特例）を自分で持ち込んで「×だ」と判断してしまうパターンです。<strong>判断の基準は「問題文に書いてあること」だけ。</strong></div>
+        <div class="example-box">
+          <div class="ex-label">📝 例文① ── 妊産婦と深読み</div>
+          <div class="ex-text">問題文：「妊産婦が請求した場合は時間外労働は禁止である。」<br><br>❌ 深読みミス：「管理監督者なら別では？」→ <span class="wrong">×と判断してしまう</span><br>✅ 正しい読み：「管理監督者かどうか」は問題文に書かれていない → 条件を持ち込まない → <span class="right">○</span><br><br>ただし「<mark>いかなる者であっても</mark>禁止である」と書いてあれば → <span class="wrong">×</span>（断定表現なので例外知識を問われている）</div>
+        </div>
+        <div class="example-box">
+          <div class="ex-label">📝 例文② ── 療養補償と深読み</div>
+          <div class="ex-text">問題文：「使用者は、労働者が業務上負傷した場合、療養補償を行わなければならない。」<br><br>中級者のミス：「労災保険から給付される場合は免除されるのでは？」→ 深読みして<span class="wrong">×</span><br>合格レベル：そのような条件は問題文に書かれていない → <span class="right">○</span></div>
+        </div>
+        <div class="tip-box"><div class="tip-label">💡 読み方のポイント</div>「いかなる」「常に」など断定表現がある場合のみ例外を疑う。それがない場合は素直に読む。「書いてあることだけ」が判断材料。</div>
+      </div>
+    </div>
+
+    <!-- ⑩ 定義問題 -->
+    <div class="pattern-card" data-cats="struct word">
+      <div class="card-header" onclick="toggle(this)">
+        <div class="card-badge" style="background:#FFF0C0;">📚</div>
+        <div class="card-title"><h3>⑩「〜とは・〜をいう」定義を聞く問題</h3><p>文章の構造・言葉の罠 ／ 頻出</p></div>
+        <span class="card-danger mid">危険</span><span class="card-chevron">▼</span>
+      </div>
+      <div class="card-body">
+        <div class="section-label">⚠️ 定義問題のシグナル</div>
+        <div class="keywords">
+          <span class="kw">〜とは</span><span class="kw">〜をいう</span><span class="kw">〜の定義は</span>
+          <span class="kw">〜に含まれるものはどれか</span>
+        </div>
+        <div class="explain">「〜とは」「〜をいう」が出てきたら「定義を聞いている問題」です。日常用語の感覚で読むと引っかかります。条文上の正確な定義をそのまま当てはめることが求められています。</div>
+        <div class="example-box">
+          <div class="ex-label">📝 例文① ── 労働者の定義</div>
+          <div class="ex-text">「労基法上の『労働者』<mark>とは</mark>、事業または事務所に使用される者で、賃金を支払われる者をいう。」→ <span class="right">○</span>　<span class="note">（正社員だけでなくパート・日雇いも含む）</span><br>引っかけ文：「…<mark>正規雇用されている者</mark>をいう。」→ <span class="wrong">×</span>　<span class="note">（雇用形態は問わない）</span></div>
+        </div>
+        <div class="example-box">
+          <div class="ex-label">📝 例文② ── 賃金の定義</div>
+          <div class="ex-text">「労基法上の『賃金』とは、名称のいかんを問わず<mark>労働の対償として</mark>使用者が労働者に支払うすべてのものをいう。」→ <span class="right">○</span><br>引っかけ文：「…<mark>定期的に</mark>支払うすべてのものをいう。」→ <span class="wrong">×</span>　<span class="note">（定期性は要件ではない）</span></div>
+        </div>
+        <div class="tip-box"><div class="tip-label">💡 読み方のポイント</div>「〜とは」を見たら定義問題モードに切り替え。日常の感覚を捨て、条文の言葉と照合する。</div>
+      </div>
+    </div>
+
+    <!-- ⑪ 届出・許可 -->
+    <div class="pattern-card" data-cats="word special">
+      <div class="card-header" onclick="toggle(this)">
+        <div class="card-badge" style="background:#EEE0FF;">📋</div>
+        <div class="card-title"><h3>⑪「届出・許可・認可・申請」行政手続の罠</h3><p>言葉の罠・例外 ／ 頻出</p></div>
+        <span class="card-danger mid">危険</span><span class="card-chevron">▼</span>
+      </div>
+      <div class="card-body">
+        <div class="section-label">⚠️ 意味の違い</div>
+        <div class="keywords">
+          <span class="kw lavender">届出（通知するだけ・事前/事後）</span><span class="kw red">許可（事前に行政の許諾が必要）</span>
+          <span class="kw red">認可（法律行為を有効にする）</span><span class="kw">申請（許可・認可を求める行為）</span>
+        </div>
+        <div class="explain">「届出」はただ通知するだけで効力が発生します。「許可」は行政機関の許諾がないと行為できません。この区別は多くの問題で狙われます。</div>
+        <div class="example-box">
+          <div class="ex-label">📝 例文① ── 就業規則</div>
+          <div class="ex-text">正しい文：「就業規則を作成・変更した場合は行政官庁に<mark>届出</mark>なければならない。」→ <span class="right">○</span>　<span class="note">（届出＝許可は不要）</span><br>引っかけ文：「…行政官庁の<mark>許可</mark>を受けなければならない。」→ <span class="wrong">×</span></div>
+        </div>
+        <div class="example-box">
+          <div class="ex-label">📝 例文② ── 変形労働時間制</div>
+          <div class="ex-text">「1か月単位の変形労働時間制を採用するには、労使協定または就業規則で定め<mark>届け出</mark>なければならない。」→ <span class="right">○</span><br>引っかけ文：「行政官庁の<mark>許可</mark>を受けなければならない。」→ <span class="wrong">×</span></div>
+        </div>
+        <div class="example-box">
+          <div class="ex-label">📝 例文③ ── 事前か事後か</div>
+          <div class="ex-text">「労災保険の保険関係が成立した場合、事業主は成立した日の翌日から<mark>10日以内</mark>に保険関係成立届を提出しなければならない。」→ <span class="right">○</span>　<span class="note">（事後届出。期限の数字も確認）</span></div>
+        </div>
+        <div class="tip-box"><div class="tip-label">💡 読み方のポイント</div>「届出・許可・認可・申請」が出てきたら必ずチェック。事前か事後かも確認。</div>
+      </div>
+    </div>
+
+    <!-- ⑫ のみ・だけ限定 -->
+    <div class="pattern-card" data-cats="word">
+      <div class="card-header" onclick="toggle(this)">
+        <div class="card-badge" style="background:#FFE0E8;">🎯</div>
+        <div class="card-title"><h3>⑫「のみ・だけ・に限り」限定表現の罠</h3><p>言葉の罠 ／ 頻出</p></div>
+        <span class="card-danger">超危険</span><span class="card-chevron">▼</span>
+      </div>
+      <div class="card-body">
+        <div class="section-label">⚠️ 要注意キーワード</div>
+        <div class="keywords">
+          <span class="kw red">〜のみ</span><span class="kw red">〜だけ</span><span class="kw red">〜に限り</span><span class="kw red">〜のみが対象</span>
+        </div>
+        <div class="explain">「〜のみ」「〜だけ」は対象を狭く限定する表現です。実際はもっと広い対象に適用されるのに、「のみ」で絞って誤りにするパターンが多い。</div>
+        <div class="example-box">
+          <div class="ex-label">📝 例文① ── 育児休業の取得者</div>
+          <div class="ex-text">「育児休業の申出ができるのは<mark>女性労働者のみ</mark>である。」→ <span class="wrong">×</span>　<span class="note">（男性も取得できる）</span></div>
+        </div>
+        <div class="example-box">
+          <div class="ex-label">📝 例文② ── 同居の親族</div>
+          <div class="ex-text">「同居の親族<mark>のみ</mark>を使用する事業は、労基法の適用が除外される。」→ <span class="right">○</span>　<span class="note">（「のみ」が正しい使い方の例）</span><br>引っかけ文：「同居の親族を<mark>1人でも</mark>使用している事業は適用除外される。」→ <span class="wrong">×</span>　<span class="note">（他の労働者も使用していれば適用される）</span></div>
+        </div>
+        <div class="tip-box"><div class="tip-label">💡 読み方のポイント</div>「のみ」「だけ」「に限り」を見たら赤線。「本当にそれだけ？他の人・方法は？」と疑う。</div>
+      </div>
+    </div>
+
+    <!-- ⑬ 義務と権利 -->
+    <div class="pattern-card" data-cats="word struct">
+      <div class="card-header" onclick="toggle(this)">
+        <div class="card-badge" style="background:#FFF0C0;">🔑</div>
+        <div class="card-title"><h3>⑬「できる・しなければならない・してはならない」義務と権利の罠</h3><p>言葉の罠・文章の構造 ／ 頻出</p></div>
+        <span class="card-danger">超危険</span><span class="card-chevron">▼</span>
+      </div>
+      <div class="card-body">
+        <div class="section-label">⚠️ 3種類の違い</div>
+        <div class="keywords">
+          <span class="kw red">しなければならない（義務）</span><span class="kw sky">することができる（権利・任意）</span><span class="kw mint">してはならない（禁止）</span>
+        </div>
+        <div class="example-box">
+          <div class="ex-label">📝 例文① ── 時間外労働命令</div>
+          <div class="ex-text">正しい文：「36協定を締結・届出した場合、時間外労働を<mark>させることができる</mark>。」→ <span class="right">○</span>　<span class="note">（権利。義務ではない）</span><br>引っかけ文：「時間外労働を<mark>させなければならない</mark>。」→ <span class="wrong">×</span>　<span class="note">（義務ではない）</span></div>
+        </div>
+        <div class="example-box">
+          <div class="ex-label">📝 例文② ── 帳簿の保存</div>
+          <div class="ex-text">「使用者は、労働者名簿・賃金台帳を<mark>3年間保存しなければならない</mark>。」→ <span class="right">○</span>　<span class="note">（義務）</span><br>引っかけ文：「…<mark>3年間保存することができる</mark>。」→ <span class="wrong">×</span>　<span class="note">（「できる」ではなく義務）</span></div>
+        </div>
+        <div class="tip-box"><div class="tip-label">💡 読み方のポイント</div>「しなければならない」「できる」「してはならない」の3種類を意識して読む。義務なのか権利なのかを確認する。</div>
+      </div>
+    </div>
+
+    <!-- ⑭ 適用除外 -->
+    <div class="pattern-card" data-cats="special logic">
+      <div class="card-header" onclick="toggle(this)">
+        <div class="card-badge" style="background:#EEE0FF;">🚷</div>
+        <div class="card-title"><h3>⑭「適用される・されない」対象範囲の罠</h3><p>例外・特例 ／ 頻出</p></div>
+        <span class="card-danger mid">危険</span><span class="card-chevron">▼</span>
+      </div>
+      <div class="card-body">
+        <div class="section-label">⚠️ よく狙われる適用除外の対象</div>
+        <div class="keywords">
+          <span class="kw lavender">管理監督者</span><span class="kw lavender">農業・林業の労働者</span>
+          <span class="kw lavender">同居の親族のみを使用する事業</span><span class="kw lavender">家事使用人</span>
+        </div>
+        <div class="example-box">
+          <div class="ex-label">📝 例文① ── 管理監督者への適用</div>
+          <div class="ex-text">「管理監督者には労基法の労働時間・休憩・休日に関する規定は<mark>適用されない</mark>。」→ <span class="right">○</span><br><br>「ただし、深夜業の規定と年次有給休暇の規定は管理監督者にも<mark>適用される</mark>。」→ <span class="right">○</span>　<span class="note">（ここが頻出の引っかけ！）</span><br><br>引っかけ文：「管理監督者には深夜業の規定も<mark>適用されない</mark>。」→ <span class="wrong">×</span></div>
+        </div>
+        <div class="example-box">
+          <div class="ex-label">📝 例文② ── 同居の親族</div>
+          <div class="ex-text">「同居の親族<mark>のみ</mark>を使用する事業は労基法の適用が除外される。」→ <span class="right">○</span><br>引っかけ文：「同居の親族を<mark>1人でも</mark>使用している事業は適用除外される。」→ <span class="wrong">×</span>　<span class="note">（他の労働者も使用していれば適用される）</span></div>
+        </div>
+        <div class="tip-box"><div class="tip-label">💡 読み方のポイント</div>「管理監督者」が出てきたら「深夜・有休は適用される」という例外を必ず確認する。</div>
+      </div>
+    </div>
+
+    <!-- ⑮ 似た制度の混同 -->
+    <div class="pattern-card" data-cats="word special">
+      <div class="card-header" onclick="toggle(this)">
+        <div class="card-badge" style="background:#FFE0E8;">🔀</div>
+        <div class="card-title"><h3>⑮似た制度・似た用語の混同を狙う罠</h3><p>言葉の罠・例外 ／ 頻出</p></div>
+        <span class="card-danger mid">危険</span><span class="card-chevron">▼</span>
+      </div>
+      <div class="card-body">
+        <div class="section-label">⚠️ 混同しやすい制度ペア</div>
+        <div class="keywords">
+          <span class="kw red">産前休業（6週）↔ 産後休業（8週）</span>
+          <span class="kw red">育児休業 ↔ 産後パパ育休</span>
+          <span class="kw red">労使協定 ↔ 労働協約</span>
+          <span class="kw red">傷病手当金 ↔ 傷病補償年金</span>
+          <span class="kw red">解雇 ↔ 退職 ↔ 辞職</span>
+        </div>
+        <div class="example-box">
+          <div class="ex-label">📝 例文① ── 産前産後の混同</div>
+          <div class="ex-text">正しい文：「産前休業は<mark>6週間</mark>（多胎14週間）、産後休業は<mark>8週間</mark>。」→ <span class="right">○</span><br>引っかけ文：「産前休業は<mark>8週間</mark>、産後休業は<mark>6週間</mark>。」→ <span class="wrong">×</span>　<span class="note">（産前6・産後8 と覚える）</span></div>
+        </div>
+        <div class="example-box">
+          <div class="ex-label">📝 例文② ── 労使協定と労働協約</div>
+          <div class="ex-text">正しい文：「賃金控除を行うためには<mark>労使協定</mark>の締結が必要（届出不要）。」→ <span class="right">○</span><br>引っかけ文：「<mark>労働協約</mark>の締結が必要。」→ <span class="wrong">×</span>　<span class="note">（労使協定が正しい。労働協約は組合がある場合の規範）</span></div>
+        </div>
+        <div class="tip-box"><div class="tip-label">💡 読み方のポイント</div>似た名前の制度が出てきたら「どっちだっけ？」と立ち止まる。産前産後・育休系は特に混同注意。</div>
+      </div>
+    </div>
+
+    <!-- ⑯ 条件の追加削除 -->
+    <div class="pattern-card" data-cats="struct special">
+      <div class="card-header" onclick="toggle(this)">
+        <div class="card-badge" style="background:#D8F5E8;">➕</div>
+        <div class="card-title"><h3>⑯条件の追加・削除による罠</h3><p>文章の構造・例外 ／ 頻出</p></div>
+        <span class="card-danger mid">危険</span><span class="card-chevron">▼</span>
+      </div>
+      <div class="card-body">
+        <div class="explain">本来「〜という条件が必要」なのに省略したり、逆に「条件不要」なのに条件を追加して誤りにするパターン。</div>
+        <div class="example-box">
+          <div class="ex-label">📝 例文① ── 時間外労働の条件</div>
+          <div class="ex-text">正しい文：「<mark>36協定を締結し届け出た場合</mark>に限り時間外労働をさせることができる。」→ <span class="right">○</span><br>引っかけ文（条件削除）：「<mark>就業規則に定めることにより</mark>時間外労働をさせることができる。」→ <span class="wrong">×</span>　<span class="note">（就業規則だけでは不十分。36協定が必要）</span></div>
+        </div>
+        <div class="example-box">
+          <div class="ex-label">📝 例文② ── 賃金控除の条件</div>
+          <div class="ex-text">「賃金は全額払いが原則だが、<mark>労使協定がある場合</mark>は購買代金等を控除できる。」→ <span class="right">○</span><br>引っかけ文（条件追加）：「<mark>就業規則の定めがあり、かつ労使協定がある場合</mark>に限り…」→ <span class="wrong">×</span>　<span class="note">（就業規則の定めは要件ではない）</span></div>
+        </div>
+        <div class="tip-box"><div class="tip-label">💡 読み方のポイント</div>「〜した場合」「〜があるときは」などの条件節に注目。条件が増えていないか・減っていないかを確認する。</div>
+      </div>
+    </div>
+
+    <!-- ⑰ 論点2段構え -->
+    <div class="pattern-card" data-cats="struct logic">
+      <div class="card-header" onclick="toggle(this)">
+        <div class="card-badge" style="background:#D8F5E8;">🎭</div>
+        <div class="card-title"><h3>⑰論点2段構えの罠</h3><p>文章の構造・論理 ／ 上級者向け</p></div>
+        <span class="card-danger">超危険</span><span class="card-chevron">▼</span>
+      </div>
+      <div class="card-body">
+        <div class="explain">前半の内容は正しい→「○だ」と思った瞬間、<strong>後半でひっくり返す</strong>パターン。1文に複数の論点が入っていて、両方正しくないと○になりません。</div>
+        <div class="example-box">
+          <div class="ex-label">📝 例文① ── 均等待遇と採用段階</div>
+          <div class="ex-text">「労基法3条は国籍・信条・社会的身分を理由とした労働条件の差別を禁止しており（←<span class="right">○</span>）、<mark>また採用・雇入れの段階においても差別が禁止されている</mark>。」→ <span class="wrong">×</span>　<span class="note">（労基法3条は雇入れ後の規定。採用段階の差別禁止は3条の範囲外）</span></div>
+        </div>
+        <div class="example-box">
+          <div class="ex-label">📝 例文② ── 産前休業と強制</div>
+          <div class="ex-text">「使用者は、6週間以内に出産する予定の女性が<mark>請求した場合</mark>には休業させなければならない（←<span class="right">○</span>）。<mark>また請求がない場合でも使用者は就業させてはならない</mark>。」→ <span class="wrong">×</span>　<span class="note">（産前休業は請求があった場合のみ義務。請求がなければ就業させてもよい）</span></div>
+        </div>
+        <div class="tip-box"><div class="tip-label">💡 読み方のポイント</div>「また」「なお」「ただし」「さらに」を境目に文章を分けて読む。前半が合っていても後半まで確認してから判断。</div>
+      </div>
+    </div>
+
+    <!-- ⑱ 事例問題 -->
+    <div class="pattern-card" data-cats="struct logic">
+      <div class="card-header" onclick="toggle(this)">
+        <div class="card-badge" style="background:#D8F5E8;">🧑‍💼</div>
+        <div class="card-title"><h3>⑱事例問題──登場人物・条件を整理する</h3><p>文章の構造・論理 ／ 中難度</p></div>
+        <span class="card-danger mid">危険</span><span class="card-chevron">▼</span>
+      </div>
+      <div class="card-body">
+        <div class="explain">「Aさんは〜会社に勤め、〜の条件で働いている。この場合…」という事例形式の問題。長い文章の中に引っかけ要素が1つ仕込まれています。</div>
+        <div class="example-box">
+          <div class="ex-label">📝 例文① ── 有給休暇の比例付与</div>
+          <div class="ex-text">「Aさんはパートタイム労働者として週3日・1日6時間勤務。入社から<mark>6か月</mark>経過し所定労働日数の<mark>8割以上</mark>出勤した。この場合、年次有給休暇が<mark>5日</mark>付与される。」→ <span class="right">○</span>　<span class="note">（週3日・6か月の比例付与は5日）</span><br>引っかけ版：「…年次有給休暇が<mark>10日</mark>付与される。」→ <span class="wrong">×</span>　<span class="note">（10日はフルタイムの付与日数）</span></div>
+        </div>
+        <div class="example-box">
+          <div class="ex-label">📝 読み方の手順</div>
+          <div class="ex-text">① 登場人物の属性（雇用形態・年齢・勤続年数）を整理<br>② 数字（週〇時間・月〇万円・勤続〇年）に丸をつける<br>③「この場合の…」が何を聞いているか確認<br>④ 条件に当てはまる規定を当てはめる</div>
+        </div>
+        <div class="tip-box"><div class="tip-label">💡 読み方のポイント</div>事例問題は「条件の読み飛ばし」で間違えることが多い。焦らず条件を整理してから解く。</div>
+      </div>
+    </div>
+
+    <!-- ⑲ 法改正 -->
+    <div class="pattern-card" data-cats="special">
+      <div class="card-header" onclick="toggle(this)">
+        <div class="card-badge" style="background:#EEE0FF;">🆕</div>
+        <div class="card-title"><h3>⑲法改正・最新ルールの引っかけ</h3><p>例外・特例 ／ 毎年必ず出る</p></div>
+        <span class="card-danger mid">危険</span><span class="card-chevron">▼</span>
+      </div>
+      <div class="card-body">
+        <div class="explain">試験の前年〜当年の法改正事項は必ず出題されます。改正前の古いルールをわざと問題文に書いて「誤り」にするパターンが多い。</div>
+        <div class="example-box">
+          <div class="ex-label">📝 狙われやすい改正テーマ</div>
+          <div class="ex-text">・育児休業・産後パパ育休の拡充（分割取得・柔軟化）<br>・月60時間超の時間外労働割増率50%（中小企業への適用拡大）<br>・雇用保険の被保険者要件の改正（週10時間以上への拡大）<br>・年金額の改定・支給開始年齢<br>・最低賃金の引き上げ<br>・短時間労働者への社会保険適用拡大</div>
+        </div>
+        <div class="example-box">
+          <div class="ex-label">📝 例文① ── 中小企業の割増率</div>
+          <div class="ex-text">改正前の古い文：「中小企業では月60時間超の時間外労働割増率は<mark>25%</mark>でよい。」→ <span class="wrong">×</span>　<span class="note">（2023年4月以降は大企業・中小企業ともに50%以上）</span></div>
+        </div>
+        <div class="tip-box"><div class="tip-label">💡 読み方のポイント</div>数字・要件・手続が出てきたら「これ今の法律で合ってる？」と確認。改正前後の数字は混同しやすい。</div>
+      </div>
+    </div>
+
+    <!-- ⑳ 時間配分 -->
+    <div class="pattern-card" data-cats="struct">
+      <div class="card-header" onclick="toggle(this)">
+        <div class="card-badge" style="background:#D8F5E8;">⏱️</div>
+        <div class="card-title"><h3>⑳時間配分と問題を解く順番</h3><p>文章の構造 ／ 解き方テクニック</p></div>
+        <span class="card-danger low">参考</span><span class="card-chevron">▼</span>
+      </div>
+      <div class="card-body">
+        <div class="explain">択一式は210分で70問。1問あたり平均3分。時間内に解くには優先順位が大切です。</div>
+        <div class="example-box">
+          <div class="ex-label">📝 解く順番の目安</div>
+          <div class="ex-text">① 選択肢をざっと見て「短い選択肢」「知っている論点」から読み始める<br>② 「これは○（または×）」と確信できたら、残りは流し読みでよい<br>③ 迷う問題は後回しにして、確実に解ける問題を先に終わらせる<br>④ 個数問題・事例問題・計算問題は時間がかかるので後回し</div>
+        </div>
+        <div class="example-box">
+          <div class="ex-label">📝 難易度の目安</div>
+          <div class="ex-text"><span class="right">すぐ解ける（約3割）</span>：知識が一致したら即判断<br><span class="note">普通（約5割）</span>：合否を分ける問題。しっかり時間をかける<br><span class="wrong">難問（約2割）</span>：受験生全体も解けない。捨てる勇気も大切</div>
+        </div>
+        <div class="tip-box"><div class="tip-label">💡 読み方のポイント</div>難問に時間をかけすぎない。「中くらいの問題」を確実に取ることが合格への近道。</div>
+      </div>
+    </div>
+
+  </div><!-- /patterns-grid -->
+</div><!-- /container -->
+</div><!-- /page-patterns -->
+
+<!-- ページ②：AIに解説してもらう -->
+<div id="page-ai" class="page active">
+
+  <!-- キャッチ -->
+  <div class="ai-catch">
+    <div class="ai-catch-icon">🤖</div>
+    <h2>問題文を貼るだけで<br>AIが読み方を解説してくれる！</h2>
+    <p>「何を聞いてるの？」「どこが罠？」を、AIが①〜⑤の形式でわかりやすく教えてくれます。<br>無料のAIで使えます。費用はかかりません✨</p>
+  </div>
+
+  <!-- こんなことができるよ（デモ） -->
+  <div class="step-card">
+    <div class="step-head">
+      <div class="step-num" style="background:#FFE0E8;color:#AA3355;">👀</div>
+      <div><h2>こんな解説が返ってきます</h2><p>実際の労働基準法の問題で試してみました</p></div>
+    </div>
+
+    <!-- 問題文 -->
+    <div class="demo-question">
+      <div class="demo-q-label">📝 問題文（労基法）</div>
+      <div class="demo-q-text">「使用者は、労働者が業務上負傷し、または疾病にかかり療養のために休業する期間及びその後30日間並びに産前産後の女性が休業する期間及びその後30日間は、解雇する<span class="demo-highlight">ことができる</span>。」</div>
+    </div>
+
+    <!-- AI解説デモ -->
+    <div class="demo-answer">
+      <div class="demo-a-label">🤖 AIの解説</div>
+
+      <div class="demo-item">
+        <div class="demo-item-num">①</div>
+        <div class="demo-item-body">
+          <div class="demo-item-title">この問題の論点</div>
+          <div class="demo-item-text">この問題は、<strong>労働基準法</strong>の「解雇制限」について問われています。業務上の傷病による休業期間中・産前産後休業期間中およびその後30日間は、使用者が解雇できるかどうかという点が論点です。</div>
+        </div>
+      </div>
+
+      <div class="demo-item">
+        <div class="demo-item-num">②</div>
+        <div class="demo-item-body">
+          <div class="demo-item-title">この問題は何を聞いているか＋どこが引っかけか</div>
+          <div class="demo-item-text">文末の述語の入れ替えを問う問題です。この問題文では「<strong>解雇することができる</strong>」という文末が引っかけになっています。前半の休業期間の説明は正しいため○と思わせておいて、最後の「できる」という一言でひっくり返す構造になっています。</div>
+        </div>
+      </div>
+
+      <div class="demo-item">
+        <div class="demo-item-num">③</div>
+        <div class="demo-item-body">
+          <div class="demo-item-title">正誤の判断と理由</div>
+          <div class="demo-item-text"><span class="demo-wrong">✕ 誤り</span>　この期間中、使用者は解雇が<strong>禁止</strong>されています。「解雇することができる」ではなく「解雇してはならない」が正しい。文末の「できる・してはならない・しなければならない」の違いは頻出パターンなので、文末まで読み切る習慣をつけましょう。</div>
+        </div>
+      </div>
+
+      <div class="demo-item">
+        <div class="demo-item-num">④</div>
+        <div class="demo-item-body">
+          <div class="demo-item-title">問題文の読み方・印のつけ方</div>
+          <div class="demo-item-text">
+            📌「<strong>使用者は</strong>」→ 主語に丸をつけて誰の義務かを確認<br>
+            📌「<strong>業務上負傷し</strong>」「<strong>産前産後の女性</strong>」→ 保護される対象者に丸をつけて整理<br>
+            📌「<strong>その後30日間</strong>」→ 期間・数字に下線を引いてあとで確認できるようにする<br>
+            📌「<strong>解雇することができる</strong>」→ 文末に二重線。最後に必ずここに戻って「できる？してはならない？」を確認する
+          </div>
+        </div>
+      </div>
+
+      <div class="demo-item">
+        <div class="demo-item-num">⑤</div>
+        <div class="demo-item-body">
+          <div class="demo-item-title">あわせて押さえておきたいこと</div>
+          <div class="demo-item-text">
+            📚 解雇制限には<strong>例外が2つ</strong>ある。①天災事変等のやむを得ない事由で事業継続が不可能な場合、②打切補償を支払った場合<br>
+            📚「その後30日間」の起算点は<strong>休業が終わった日の翌日</strong><br>
+            📚 産前産後休業は<strong>産前6週間・産後8週間</strong>がセットで問われることが多い
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="note-box" style="margin-top:12px;background:#FFF8E0;border-color:#F0D060;">
+      ⚠️ <strong>AIの解説は参考情報です。</strong>内容が正確とは限りません。数字・要件・法改正に関わる部分は、必ずご自身のテキストや問題集で確認するようにしてください。
+    </div>
+  </div>
+
+  <!-- How to -->
+  <div class="step-card">
+    <div class="step-head">
+      <div class="step-num" style="background:#D8F5E8;color:#1A7040;">📖</div>
+      <div><h2>使い方（3ステップ）</h2><p>AIを使ったことがない方も大丈夫！</p></div>
+    </div>
+    <div class="howto-steps">
+      <div class="howto-step">
+        <div class="howto-num" style="background:#FFE0E8;color:#AA3355;">1</div>
+        <div class="howto-body">
+          <div class="howto-title">AIを開く</div>
+          <div class="howto-text">AIとは、LINEのようにメッセージを送るだけで質問に答えてくれる<strong>無料のサービス</strong>です。難しい操作は一切ありません😊<br>Googleアカウントがあればすぐ使えます。下のリンクからどれかひとつ開いてください。</div>
+          <div class="ai-links" style="margin-top:10px;">
+            <a href="https://claude.ai" target="_blank" class="ai-link-btn" style="background:#F0E8FF;color:#6633AA;">🤖 Claudeを開く</a>
+            <a href="https://chat.openai.com" target="_blank" class="ai-link-btn" style="background:#E8F8E8;color:#1A7040;">💬 ChatGPTを開く</a>
+            <a href="https://gemini.google.com" target="_blank" class="ai-link-btn" style="background:#E8F0FF;color:#1A4090;">🔷 Geminiを開く</a>
+          </div>
+        </div>
+      </div>
+      <div class="howto-step">
+        <div class="howto-num" style="background:#FFF0C0;color:#996600;">2</div>
+        <div class="howto-body">
+          <div class="howto-title">プロンプトをコピーする</div>
+          <div class="howto-text">下の「プロンプトをコピーする」ボタンを押してください。AIへの指示文がコピーされます。</div>
+        </div>
+      </div>
+      <div class="howto-step">
+        <div class="howto-num" style="background:#D8F5E8;color:#1A7040;">3</div>
+        <div class="howto-body">
+          <div class="howto-title">AIに貼り付けて問題文を入れて送信</div>
+          <div class="howto-text">AIのチャット画面に貼り付けて（Ctrl+V）、「（ここに問題文を貼り付けてください）」の部分を解説してほしい問題文に書き換えて送信するだけ！</div>
+        </div>
+      </div>
+    </div>
+    <div class="note-box" style="margin-top:14px;">
+      💡 <strong>ブックマークしておくと便利！</strong><br>よく使うAIはブックマークしておきましょう。次回からはブックマークから直接開いて、プロンプト＋問題文を貼って送信するだけでOKです😊
+    </div>
+  </div>
+
+  <!-- プロンプトコピー -->
+  <div class="step-card">
+    <div class="step-head">
+      <div class="step-num" style="background:#FFF0C0;color:#996600;">📋</div>
+      <div><h2>プロンプトをコピーする</h2><p>ボタンを押すだけでコピーできます</p></div>
+    </div>
+    <div class="prompt-box">
+      <div class="prompt-text" id="promptText">以下は社会保険労務士試験（択一式）の問題文です。受験生が「問題文の読み方」を学べるよう、次の5点を解説してください。
+
+①【この問題の論点】
+　→科目名と、何について問われているかを説明してください。
+　（例：「この問題は、雇用保険法の『基本手当の受給資格』について問われています。具体的には〜という点が論点です。」）
+　※問題文が条文を直接問うている場合は、条文番号も入れてください。
+
+②【この問題は何を聞いているか＋どこが引っかけか】
+　→どんな引っかけパターンかをひと言で示したあと、問題文中の該当する言葉を「」で引用しながら、どういう構造でひっかけているかを1〜2文で説明してください。
+　（例：「文末の述語の入れ替えを問う問題です。この問題文では『解雇することができる』という文末が引っかけになっています。前半の内容は正しいため○と思わせておいて、最後の『できる』という一言でひっくり返す構造になっています。」）
+
+③【正誤の判断と理由】
+　→○か×かの結論と、その理由を教えてください。
+　→次に同じパターンが出たときに使える知識として説明してください。
+
+④【問題文の読み方・印のつけ方】
+　→この問題文を読むとき、どこで一度止まって考えるべきか、問題文中の言葉を「」で引用しながら、どの言葉に線を引くか・丸をつけるか・「？」をつけるかを具体的に示してください。鉛筆一本で使える印のつけ方で教えてください。
+　（例：「『使用者は』→主語に丸。『必ず』→下線。『できる』→二重線で強調して最後に必ず確認」）
+
+⑤【あわせて押さえておきたいこと】
+　→この問題に関連して、試験でよく一緒に問われるポイントや混同しやすい知識を教えてください。
+
+※解説は難しい法律用語を使わず、わかりやすい言葉でお願いします。
+※答えだけでなく「読み方・気づき方」を重視して教えてください。
+※上記①〜⑤以外の補足・提案・励ましの言葉は不要です。①〜⑤の形式のみで回答してください。
+
+---問題文ここから---
+（ここに問題文を貼り付けてください）
+---問題文ここまで---</div>
+      <button class="copy-btn" id="copyBtn" onclick="copyText('promptText','✅ コピーしました！AIに貼り付けてください','📋 プロンプトをコピーする',this)">📋 プロンプトをコピーする</button>
+    </div>
+    <div class="note-box" style="margin-top:12px;background:#FFF8E0;border-color:#F0D060;">
+      ⚠️ <strong>AIの解説は参考情報です。</strong>内容が正確とは限りません。数字・要件・法改正に関わる部分は、必ずご自身のテキストや問題集で確認するようにしてください。
+    </div>
+  </div>
+</div><!-- /page-ai -->
+
+<!-- ページ③：自分専用AIを作る -->
+<div id="page-gpts" class="page">
+
+  <div class="ai-catch" style="background:linear-gradient(135deg,#E8F8E8,#F0E8FF);">
+    <div class="ai-catch-icon">🛠️</div>
+    <h2>自分専用のAIを作ろう！<br>次回からコピペ不要になります</h2>
+    <p>ChatGPTの「GPTs」という仕組みを使うと、プロンプトのコピペが不要な<strong>自分だけの専用AI</strong>が作れます！<br>一度作れば次回からは開いて問題文を貼るだけでOK✨<br><strong>無料のChatGPTアカウントで作れます。</strong></p>
+  </div>
+
+  <!-- 必要なもの -->
+  <div class="step-card">
+    <div class="step-head">
+      <div class="step-num" style="background:#FFE0E8;color:#AA3355;">📋</div>
+      <div><h2>必要なもの</h2></div>
+    </div>
+    <div class="howto-steps">
+      <div class="howto-step">
+        <div class="howto-num" style="background:#FFE0E8;color:#AA3355;">✅</div>
+        <div class="howto-body">
+          <div class="howto-title">ChatGPTの無料アカウント</div>
+          <div class="howto-text">Googleアカウントがあればすぐ作れます。<br>
+          <a href="https://chat.openai.com" target="_blank" style="color:#1A7040;font-weight:700;">→ ChatGPTを開く</a></div>
+        </div>
+      </div>
+      <div class="howto-step">
+        <div class="howto-num" style="background:#FFE0E8;color:#AA3355;">✅</div>
+        <div class="howto-body">
+          <div class="howto-title">このページのプロンプト（コピーして貼るだけ）</div>
+          <div class="howto-text">「🤖 AIに解説してもらう」タブのプロンプトをそのまま使います。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 作り方 -->
+  <div class="step-card">
+    <div class="step-head">
+      <div class="step-num" style="background:#D8F5E8;color:#1A7040;">📖</div>
+      <div><h2>作り方（5ステップ）</h2><p>難しい操作はありません！</p></div>
+    </div>
+    <div class="howto-steps">
+
+      <div class="howto-step">
+        <div class="howto-num" style="background:#FFE0E8;color:#AA3355;">1</div>
+        <div class="howto-body">
+          <div class="howto-title">ChatGPTを開いて「GPTを作成する」画面へ</div>
+          <div class="howto-text">
+            <a href="https://chat.openai.com" target="_blank" style="color:#1A7040;font-weight:700;">chat.openai.com</a> を開く<br>
+            → 左サイドバーの「<strong>GPTの詳細を見る</strong>」をクリック<br>
+            → 「<strong>GPTを作成する</strong>」ボタンを押す<br>
+            → 「<strong>構成</strong>」タブをクリック
+          </div>
+        </div>
+      </div>
+
+      <div class="howto-step">
+        <div class="howto-num" style="background:#FFF0C0;color:#996600;">2</div>
+        <div class="howto-body">
+          <div class="howto-title">名前・説明を入力する</div>
+          <div class="howto-text">
+            <strong>名前：</strong>好きな名前を入力してください<br>
+            <span class="gpts-example">例：社労士試験｜問題文の読み方コーチ</span><br><br>
+            <strong>説明：</strong>以下をそのままコピーして貼り付けてください<br>
+            <div class="gpts-copy-box" id="gptsDesc">社労士試験（択一式）の問題文を貼り付けると、論点・引っかけポイント・読み方・印のつけ方をわかりやすく解説します。</div>
+            <button class="gpts-copy-btn" onclick="copyText('gptsDesc','✅ コピーしました！','📋 コピーする',this)">📋 コピーする</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="howto-step">
+        <div class="howto-num" style="background:#D8F5E8;color:#1A7040;">3</div>
+        <div class="howto-body">
+          <div class="howto-title">「指示」にプロンプトを貼り付ける</div>
+          <div class="howto-text">
+            「🤖 AIに解説してもらう」タブの「プロンプトをコピーする」ボタンを押してコピーし、<strong>指示の欄</strong>に貼り付けてください。<br><br>
+            ただしプロンプトの最後の3行（下記）は削除してください👇<br>
+            <div class="gpts-delete-box">---問題文ここから---<br>（ここに問題文を貼り付けてください）<br>---問題文ここまで---</div>
+            <span style="font-size:0.78rem;color:var(--subtext);">※GPTsでは問題文を毎回直接送信するので不要です</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="howto-step">
+        <div class="howto-num" style="background:#D6EEFF;color:#1A5090;">4</div>
+        <div class="howto-body">
+          <div class="howto-title">「会話のきっかけ」を設定する（任意）</div>
+          <div class="howto-text">
+            以下を入力しておくと、開いたときにボタンが表示されて使いやすくなります。<br><br>
+            <div class="gpts-copy-box" id="gptsHint">問題文を貼り付けてください。すぐに解説します！</div>
+            <button class="gpts-copy-btn" onclick="copyText('gptsHint','✅ コピーしました！','📋 コピーする',this)">📋 コピーする</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="howto-step">
+        <div class="howto-num" style="background:#EEE0FF;color:#5533AA;">5</div>
+        <div class="howto-body">
+          <div class="howto-title">保存して完成！</div>
+          <div class="howto-text">
+            右上の「<strong>作成する</strong>」ボタンを押す<br>
+            → 公開範囲は「<strong>自分だけ</strong>」または「<strong>リンクを知っている人だけ</strong>」を選ぶ<br>
+            → 「<strong>保存する</strong>」を押せば完成！<br><br>
+            次回からは左サイドバーに表示されるGPTを開いて、問題文を貼るだけでOKです😊
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="note-box">
+    💡 <strong>作成したGPTはブックマークしておくと便利！</strong><br>
+    URLをブックマークしておけば次回からワンクリックで開けます。<br><br>
+    ⚠️ <strong>AIの解説は参考情報です。</strong>数字・要件・法改正に関わる部分は必ずテキストや問題集で確認してください。
+  </div>
+
+</div><!-- /page-gpts -->
+
+<footer>※このガイドは社労士受験生の学習支援を目的として作成されています。最新の法改正内容は各自でご確認ください。</footer>
+
+<script>
+// アコーディオン
+function toggle(h){h.classList.toggle('open');h.nextElementSibling.classList.toggle('open');}
+
+// 起動時に超危険を上にソート
+(function sortCards(){
+  const grid = document.getElementById('patternsGrid');
+  const cards = Array.from(grid.querySelectorAll('.pattern-card'));
+  const topCards    = cards.filter(c=>c.querySelector('.card-danger:not(.mid):not(.low)'));
+  const otherCards  = cards.filter(c=>!c.querySelector('.card-danger:not(.mid):not(.low)'));
+  topCards.concat(otherCards).forEach(c=>grid.appendChild(c));
+  // 番号を振り直す
+  grid.querySelectorAll('.pattern-card').forEach((c,i)=>{
+    const h3 = c.querySelector('h3');
+    if(h3) h3.textContent = h3.textContent.replace(/^[①-⑳⑴-⑽\d]+[．.、\s]*/,'');
+    const nums=['①','②','③','④','⑤','⑥','⑦','⑧','⑨','⑩','⑪','⑫','⑬','⑭','⑮','⑯','⑰','⑱','⑲','⑳'];
+    if(h3 && nums[i]) h3.textContent = nums[i] + ' ' + h3.textContent;
+  });
+})();
+
+// パターンタブ
+document.querySelectorAll('.tab-btn').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('.tab-btn').forEach(t=>t.classList.remove('active'));
+    b.classList.add('active');
+    const f=b.dataset.filter;
+    document.querySelectorAll('.pattern-card').forEach(c=>{
+      c.style.display=(f==='all'||(c.dataset.cats||'').includes(f))?'':'none';
+    });
+  });
+});
+
+// ページ切り替え
+function showPage(id, btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.page-nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// コピー共通関数
+function copyText(id, successMsg, resetMsg, btnEl){
+  const text = document.getElementById(id).innerText;
+  const btn = btnEl;
+  function setDone(){
+    btn.textContent = successMsg;
+    btn.classList.add('copied');
+    setTimeout(()=>{ btn.textContent = resetMsg; btn.classList.remove('copied'); }, 3000);
+  }
+  navigator.clipboard.writeText(text).then(setDone).catch(()=>{
+    const range = document.createRange();
+    range.selectNode(document.getElementById(id));
+    window.getSelection().removeAllRanges();
+    window.getSelection().addRange(range);
+    document.execCommand('copy');
+    window.getSelection().removeAllRanges();
+    setDone();
+  });
+}
+</script>
+</body>
+</html>
